@@ -45,8 +45,8 @@ const INITIAL_office_DATA = {
     eyebrow: 'About the office',
     heading: 'Measured Representation Rooted in Law and Diligence',
     paragraphs: [
-      'The Office of Advocate Divyostav Singh is an independent legal practice grounded in thorough statutory research, disciplined preparation, and adherence to the highest standards of professional conduct.',
-      'Matters before courts, tribunals, and statutory authorities are approached with analytical clarity, procedural rigour, and an unwavering commitment to the rule of law. All engagements are conducted in strict accordance with the norms prescribed by the Bar Council of India.',
+      'The Office of Advocate Divyotsav Singh is an independent legal practice with a primary focus on Supreme Court and High Court litigation, encompassing criminal, civil, constitutional, matrimonial and commercial disputes.',
+      'With professional experience in Special Leave Petitions, appellate proceedings, writ jurisdiction and dispute resolution, the practice emphasises comprehensive legal research, strategic case preparation and procedural precision. All matters are approached with professional integrity, client confidentiality and adherence to the rule of law.',
     ],
     pillars: [
       {
@@ -65,10 +65,10 @@ const INITIAL_office_DATA = {
   },
   practiceAreas: [
     {
-      id: 'civil-litigation',
-      title: 'Civil Litigation',
+      id: 'Supreme court litigation',
+      title: 'Supreme Court Litigation',
       icon: 'Scale',
-      description: 'Regular bail, anticipatory bail, suspension of sentence, criminal appeals, FIR quashing and criminal revisions.',
+      description: 'Special Leave Petitions (Civil and Criminal), civil and criminal appeals, review petitions, transfer petitions, writ petitions and interlocutory applications.',
       enabled: true,
     },
      {
@@ -79,47 +79,60 @@ const INITIAL_office_DATA = {
       enabled: true,
     },
     {
-      id: 'criminal-defense',
-      title: 'Criminal Defense',
+      id: 'criminal-litigation',
+      title: 'Criminal Litigation',
       icon: 'Shield',
-      description: 'Defense representation, bail matters, quashing petitions, and criminal appellate proceedings.',
+      description: 'Regular bail, anticipatory bail, suspension of sentence, criminal appeals, criminal revisions, quashing of FIRs and criminal proceedings, and criminal trial-related matters.',
       enabled: true,
     },
     {
-      id: 'service-law',
-      title: 'Service Law',
+      id: 'NDPS & Special Criminal Laws',
+      title: 'NDPS & Special Criminal Laws',
       icon: 'Briefcase',
-      description: 'Matters concerning public employment, departmental proceedings, and service tribunals.',
+      description: 'Matters arising under the Narcotic Drugs and Psychotropic Substances Act, 1985, including bail proceedings, criminal appeals, seizure and recovery disputes, and challenges to conviction and sentence.',
       enabled: true,
     },
     {
-      id: 'customs-trade',
-      title: 'Customs & Trade',
+      id: 'Constitutional & Writ Jurisdiction',
+      title: 'Constitutional & Writ Jurisdiction',
       icon: 'Globe',
-      description: 'Advisory and adjudication proceedings relating to customs regulations and trade statutes.',
+      description: 'Writ petitions under Articles 32 and 226 of the Constitution of India, enforcement of fundamental rights, habeas corpus, public interest litigation and challenges to administrative actions.',
       enabled: true,
     },
     {
-      id: 'commercial-law',
-      title: 'Commercial Law',
+      id: 'Corporate & Commercial Disputes',
+      title: 'Corporate & Commercial Disputes',
       icon: 'Building2',
-      description: 'Contractual disputes, commercial litigation, and statutory compliance matters.',
+      description: 'Commercial litigation, contractual disputes, corporate disputes, monetary claims and business-related dispute resolution.',
       enabled: true,
     },
     {
-      id: 'consumer-protection',
-      title: 'Consumer Protection',
+      id: 'Civil Litigation',
+      title: 'Civil Litigation',
       icon: 'FileCheck',
-      description: 'Representation before District, State, and National Consumer Disputes Redressal Commissions.',
+      description: 'Civil suits, property disputes, recovery proceedings, injunctions, contractual disputes, civil appeals, revisions and execution proceedings',
+      enabled: true,
+    },
+    {
+      id: 'Cybercrime & Financial Disputes',
+      title: 'Cybercrime & Financial Disputes',
+      icon: 'Building2',
+      description: 'Cybercrime-related proceedings, freezing and de-freezing of bank accounts, online financial fraud, criminal complaints and associated legal remedies.',
+      enabled: true,
+    },
+    {
+      id: 'Legal Advisory & Documentation',
+      title: 'Legal Advisory & Documentation',
+      icon: 'Briefcase',
+      description: 'Legal opinions, case assessment, legal notices, drafting of petitions, agreements, affidavits, written submissions and other legal documentation.',
       enabled: true,
     },
   ],
   profile: {
     fullName: 'Advocate Divyostav Singh',
-    academicQualifications: 'To be updated upon verification',
-    professionalQualifications: 'To be updated upon verification',
-    stateBarCouncil: 'To be updated upon verification',
-    barAssociationMembership: 'To be updated upon verification',
+    academicQualifications: 'BBA. LLB(Hons)',
+    stateBarCouncil: 'Delhi Bar Council',
+    barAssociationMembership: 'S-04815/RES',
   },
   contact: {
     officeAddress: '4061/ Parx Laureate/ Sector 108/ Noida - 20103',
@@ -662,8 +675,7 @@ const PracticeAreasSection = ({ practiceAreas }) => {
           </h2>
           <div className="w-14 h-[1px] bg-[#B8975A] mx-auto my-5" />
           <p className="text-sm sm:text-[15px] text-[#52606D] leading-relaxed font-sans font-light">
-            The office handle matters across select branches of litigation and statutory practice,
-            subject to confirmation of published areas by Advocate Divyostav Singh.
+            Areas of practice encompass Supreme Court and High Court litigation, criminal and civil proceedings, constitutional remedies, matrimonial disputes and alternative dispute resolution.
           </p>
         </div>
 
@@ -722,9 +734,8 @@ const ProfileSection = ({ profile, practiceAreas }) => {
   const ledgerRows = [
     { label: "Advocate's Full Name", value: profile.fullName },
     { label: 'Academic Qualifications', value: profile.academicQualifications },
-    { label: 'Professional Qualifications', value: profile.professionalQualifications },
     { label: 'State Bar Council', value: profile.stateBarCouncil },
-    { label: 'Bar Association Membership', value: profile.barAssociationMembership },
+    { label: 'Supreme Court Bar Association Membership', value: profile.barAssociationMembership },
     {
       label: 'Areas of Practice',
       value: activePracticeTitles || 'To be updated upon verification',
@@ -833,7 +844,7 @@ const ContactSection = ({ contact }) => {
             Contact Information
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl text-[#1C232B] font-medium">
-            office &amp; Office Details
+            Office Details
           </h2>
           <div className="w-16 h-[1px] bg-[#B8975A] my-5" />
           <p className="text-sm sm:text-[15px] text-[#52606D] leading-relaxed font-sans font-light">
