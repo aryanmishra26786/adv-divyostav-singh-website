@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import portraitImg from './image/WhatsApp Image 2026-12-06 at 11.38.39 PM (1).jpeg';
-import chambersImg from './image/WhatsApp Image 2026-12-06 at 11.38.39 PM.jpeg';
-import courtImg2 from './image/WhatsApp Image 2026-12-06 at 11.38.45 PM.jpeg';
+import officeImg from './image/WhatsApp Image 2026-12-06 at 11.38.39 PM.jpeg';
 import {
   Scale,
   Shield,
@@ -30,20 +29,20 @@ import {
 } from 'lucide-react';
 
 // ============================================================================
-// CENTRALIZED EDITABLE CONFIGURATION (INITIAL_CHAMBERS_DATA)
+// CENTRALIZED EDITABLE CONFIGURATION (INITIAL_office_DATA)
 // All personal, professional, practice-area, and contact particulars are stored
 // here so Advocate Divyostav Singh can review and update every field cleanly.
 // ============================================================================
-const INITIAL_CHAMBERS_DATA = {
+const INITIAL_office_DATA = {
   brand: {
     monogram: 'DS',
     shortName: 'Divyostav Singh | Advocate, Supreme Court of India',
     heroTitle: ' Divyostav Singh | Advocate, Supreme Court of India',
     heroSubtitle: 'A Professional Legal Practice Built on Principle and Preparation.',
-    heroEyebrow: 'Chambers & Legal Practice',
+    heroEyebrow: 'office & Legal Practice',
   },
   introduction: {
-    eyebrow: 'About the Chambers',
+    eyebrow: 'About the office',
     heading: 'Measured Representation Rooted in Law and Diligence',
     paragraphs: [
       'The Office of Advocate Divyostav Singh is an independent legal practice grounded in thorough statutory research, disciplined preparation, and adherence to the highest standards of professional conduct.',
@@ -126,17 +125,12 @@ const INITIAL_CHAMBERS_DATA = {
     officeAddress: '4061/ Parx Laureate/ Sector 108/ Noida - 20103',
     contactNumber: '8810281456',
     emailAddress: 'ddurgvanshi9@gmail.com',
-    chambersHours: 'Court Working Days — Prior Confirmation Recommended',
+    officeHours: 'Court Working Days — Prior Confirmation Recommended',
     googleMapsEmbedUrl: 'https://maps.google.com/maps?q=Parx%20Laureate%2C%20Sector%20108%2C%20Noida%2C%20India&t=&z=15&ie=UTF8&iwloc=&output=embed',
   },
   media: {
     portraitUrl: portraitImg,
-    chambersUrl: chambersImg,
-    gallery: [
-      { src: portraitImg, alt: 'Advocate Divyostav Singh at the Supreme Court of India' },
-      { src: chambersImg, alt: 'Advocate Divyostav Singh at Chambers Desk' },
-      { src: courtImg2, alt: 'Advocate Divyostav Singh in Court Attire' },
-    ],
+    officeUrl: officeImg,
   },
   social: {
     instagramUrl: 'https://www.instagram.com/advocatesc_07/',
@@ -168,7 +162,7 @@ const isPlaceholderValue = (val) => {
 // ============================================================================
 // ARCHITECTURAL SVG PLACEHOLDERS (No stock photos of random individuals)
 // ============================================================================
-const ChambersLibraryPlaceholderSVG = () => (
+const officeLibraryPlaceholderSVG = () => (
   <svg
     viewBox="0 0 480 360"
     fill="none"
@@ -583,30 +577,30 @@ const HeroSection = ({ brand, portraitUrl }) => {
 // ============================================================================
 // 4. INTRODUCTION SECTION (#about)
 // ============================================================================
-const IntroSection = ({ introduction, chambersUrl, gallery }) => {
+const IntroSection = ({ introduction, officeUrl }) => {
   return (
     <section id="about" className="bg-[#F7F5F0] py-20 sm:py-28 border-b border-[#E6E1D6]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Column: Chambers / Law Library Image Frame */}
+          {/* Left Column: office / Law Library Image Frame */}
           <div className="lg:col-span-5">
             <div className="bg-[#FFFFFF] p-3 border border-[#E6E1D6] shadow-sm">
               <div className="aspect-[4/3] w-full overflow-hidden bg-[#112236]">
-                {chambersUrl ? (
+                {officeUrl ? (
                   <img
-                    src={chambersUrl}
-                    alt="Chambers and Law Library"
+                    src={officeUrl}
+                    alt="office and Law Library"
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <ChambersLibraryPlaceholderSVG />
+                  <officeLibraryPlaceholderSVG />
                 )}
               </div>
             </div>
             <p className="mt-3 text-[11px] uppercase tracking-[0.14em] text-[#52606D] font-sans">
-              {chambersUrl
-                ? 'Office of Adv. Divyostav Singh — Chambers'
-                : 'Chambers & Law Library — Photograph to be Provided'}
+              {officeUrl
+                ? 'Office of Adv. Divyostav Singh — office'
+                : 'office & Law Library — Photograph to be Provided'}
             </p>
           </div>
 
@@ -644,38 +638,6 @@ const IntroSection = ({ introduction, chambersUrl, gallery }) => {
             </div>
           </div>
         </div>
-
-        {/* Uploaded Chambers & Practice Photographs Gallery */}
-        {gallery && gallery.length > 0 && (
-          <div className="mt-16 pt-14 border-t border-[#DFD9CC]">
-            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-8">
-              <div>
-                <p className="text-[11px] uppercase tracking-[0.24em] text-[#B8975A] font-sans font-medium mb-2">
-                  Gallery
-                </p>
-                <h3 className="font-serif text-2xl sm:text-3xl text-[#1C232B] font-medium">
-                  Chambers &amp; Court Appearances
-                </h3>
-              </div>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {gallery.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="bg-[#FFFFFF] p-2.5 border border-[#E6E1D6] shadow-sm"
-                >
-                  <div className="aspect-[4/5] w-full overflow-hidden bg-[#112236]">
-                    <img
-                      src={item.src}
-                      alt={item.alt}
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );
@@ -700,7 +662,7 @@ const PracticeAreasSection = ({ practiceAreas }) => {
           </h2>
           <div className="w-14 h-[1px] bg-[#B8975A] mx-auto my-5" />
           <p className="text-sm sm:text-[15px] text-[#52606D] leading-relaxed font-sans font-light">
-            The chambers handle matters across select branches of litigation and statutory practice,
+            The office handle matters across select branches of litigation and statutory practice,
             subject to confirmation of published areas by Advocate Divyostav Singh.
           </p>
         </div>
@@ -856,8 +818,8 @@ const ContactSection = ({ contact }) => {
     },
     {
       icon: Clock,
-      label: 'Chambers Hours',
-      value: contact.chambersHours,
+      label: 'office Hours',
+      value: contact.officeHours,
       type: 'text',
     },
   ];
@@ -871,7 +833,7 @@ const ContactSection = ({ contact }) => {
             Contact Information
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl text-[#1C232B] font-medium">
-            Chambers &amp; Office Details
+            office &amp; Office Details
           </h2>
           <div className="w-16 h-[1px] bg-[#B8975A] my-5" />
           <p className="text-sm sm:text-[15px] text-[#52606D] leading-relaxed font-sans font-light">
@@ -1029,7 +991,7 @@ const Footer = ({ brand, contact, onOpenEditor }) => {
           {/* Column 3: Verified Contact Details */}
           <div className="md:col-span-4">
             <h3 className="text-[11px] uppercase tracking-[0.22em] text-[#D4B982] font-sans font-medium mb-5">
-              Chambers Contact
+              office Contact
             </h3>
             <ul className="space-y-3 text-sm font-sans text-[#F7F5F0]/75">
               <li>
@@ -1071,7 +1033,7 @@ const Footer = ({ brand, contact, onOpenEditor }) => {
               type="button"
               onClick={onOpenEditor}
               className="inline-flex items-center gap-1.5 text-[#F7F5F0]/55 hover:text-[#D4B982] transition-colors"
-              title="Open discreet Draft Editor to customize chambers particulars"
+              title="Open discreet Draft Editor to customize office particulars"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               <span>Edit Draft Particulars</span>
@@ -1178,7 +1140,7 @@ const DraftEditorDrawer = ({ isOpen, onClose, data, setData, onReset }) => {
         <div className="px-6 py-5 bg-[#0D1B2A] text-[#F7F5F0] flex items-center justify-between">
           <div>
             <p className="text-[10px] uppercase tracking-[0.22em] text-[#D4B982] font-sans">
-              Chambers Configuration
+              office Configuration
             </p>
             <h2 className="font-serif text-xl">Draft Particulars Editor</h2>
           </div>
@@ -1343,7 +1305,7 @@ const DraftEditorDrawer = ({ isOpen, onClose, data, setData, onReset }) => {
                 { key: 'officeAddress', label: 'Office Address' },
                 { key: 'contactNumber', label: 'Contact Number' },
                 { key: 'emailAddress', label: 'Professional Email Address' },
-                { key: 'chambersHours', label: 'Chambers Hours' },
+                { key: 'officeHours', label: 'office Hours' },
                 {
                   key: 'googleMapsEmbedUrl',
                   label: 'Google Maps Embed URL (https://www.google.com/maps/embed?...)',
@@ -1401,9 +1363,9 @@ const DraftEditorDrawer = ({ isOpen, onClose, data, setData, onReset }) => {
 
                 <div className="flex items-center justify-between gap-3 p-3.5 bg-[#F7F5F0] border border-[#E6E1D6]">
                   <div>
-                    <p className="text-xs font-medium text-[#1C232B]">Chambers / Law Library</p>
+                    <p className="text-xs font-medium text-[#1C232B]">office / Law Library</p>
                     <p className="text-[11px] text-[#52606D]">
-                      {data.media.chambersUrl ? 'Custom image loaded' : 'Using architectural placeholder'}
+                      {data.media.officeUrl ? 'Custom image loaded' : 'Using architectural placeholder'}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
@@ -1414,13 +1376,13 @@ const DraftEditorDrawer = ({ isOpen, onClose, data, setData, onReset }) => {
                         type="file"
                         accept="image/*"
                         className="hidden"
-                        onChange={(e) => handleImageUpload('chambersUrl', e)}
+                        onChange={(e) => handleImageUpload('officeUrl', e)}
                       />
                     </label>
-                    {data.media.chambersUrl && (
+                    {data.media.officeUrl && (
                       <button
                         type="button"
-                        onClick={() => updateSection('media', 'chambersUrl', '')}
+                        onClick={() => updateSection('media', 'officeUrl', '')}
                         className="p-1.5 border border-[#D9D3C7] bg-[#FFFFFF] text-[#52606D] hover:text-[#1C232B]"
                         title="Revert to placeholder"
                       >
@@ -1472,7 +1434,7 @@ const DraftEditorDrawer = ({ isOpen, onClose, data, setData, onReset }) => {
 // MAIN APPLICATION COMPONENT
 // ============================================================================
 export default function App() {
-  const [chambersData, setChambersData] = useState(INITIAL_CHAMBERS_DATA);
+  const [officeData, setofficeData] = useState(INITIAL_office_DATA);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [editorOpen, setEditorOpen] = useState(false);
@@ -1543,9 +1505,9 @@ export default function App() {
 
       {/* Navigation Bar */}
       <Navbar
-        brand={chambersData.brand}
-        social={chambersData.social}
-        topPhones={chambersData.topPhones}
+        brand={officeData.brand}
+        social={officeData.social}
+        topPhones={officeData.topPhones}
         activeSection={activeSection}
         isScrolled={isScrolled}
       />
@@ -1553,30 +1515,29 @@ export default function App() {
       {/* Main Content Landmarks */}
       <main>
         <HeroSection
-          brand={chambersData.brand}
-          portraitUrl={chambersData.media.portraitUrl}
+          brand={officeData.brand}
+          portraitUrl={officeData.media.portraitUrl}
         />
 
         <IntroSection
-          introduction={chambersData.introduction}
-          chambersUrl={chambersData.media.chambersUrl}
-          gallery={chambersData.media.gallery}
+          introduction={officeData.introduction}
+          officeUrl={officeData.media.officeUrl}
         />
 
-        <PracticeAreasSection practiceAreas={chambersData.practiceAreas} />
+        <PracticeAreasSection practiceAreas={officeData.practiceAreas} />
 
         <ProfileSection
-          profile={chambersData.profile}
-          practiceAreas={chambersData.practiceAreas}
+          profile={officeData.profile}
+          practiceAreas={officeData.practiceAreas}
         />
 
-        <ContactSection contact={chambersData.contact} />
+        <ContactSection contact={officeData.contact} />
       </main>
 
       {/* Footer */}
       <Footer
-        brand={chambersData.brand}
-        contact={chambersData.contact}
+        brand={officeData.brand}
+        contact={officeData.contact}
         onOpenEditor={() => setEditorOpen(true)}
       />
 
@@ -1584,9 +1545,9 @@ export default function App() {
       <DraftEditorDrawer
         isOpen={editorOpen}
         onClose={() => setEditorOpen(false)}
-        data={chambersData}
-        setData={setChambersData}
-        onReset={() => setChambersData(INITIAL_CHAMBERS_DATA)}
+        data={officeData}
+        setData={setofficeData}
+        onReset={() => setofficeData(INITIAL_office_DATA)}
       />
     </div>
   );
